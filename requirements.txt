@@ -1,0 +1,12 @@
+# Dependencias para servir el modelo (app Streamlit y API FastAPI).
+# Mismas versiones con las que se entrenó el artefacto (models/modelo_churn_v1.0.0.json).
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+shap==0.54.1
+scipy==1.16.3
+joblib==1.6.0
+streamlit==1.68.0
+fastapi==0.141.1
+uvicorn==0.54.0

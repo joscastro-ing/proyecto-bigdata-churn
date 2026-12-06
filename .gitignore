@@ -1,0 +1,15 @@
+# Datos (no publicar datos de clientes reales)
+data/raw/
+data/processed/
+*.csv
+!data/ejemplo_lote.csv
+!docs/diccionario_datos.csv
+# Entornos y credenciales
+.env
+*.key
+secrets.toml
+.streamlit/secrets.toml
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/

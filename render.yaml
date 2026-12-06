@@ -1,0 +1,12 @@
+# Blueprint de Render: API FastAPI en el plan gratuito.
+services:
+  - type: web
+    name: churn-telco-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /salud
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.5"
