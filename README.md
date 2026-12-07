@@ -2,8 +2,8 @@
 
 Modelo de clasificación que estima la probabilidad de que un cliente abandone los servicios de telefonía e internet, para **priorizar campañas de retención**. Proyecto de Big Data de la Maestría en Ciencia de Datos y Automatización (Universidad de El Salvador).
 
-- **App (Streamlit):** `[enlace de Streamlit Community Cloud]`
-- **API (FastAPI):** `[enlace de Render]` — documentación interactiva en `/docs`
+- **App (Streamlit):** https://proyecto-bigdata-churn.streamlit.app
+- **API (FastAPI):** https://proyecto-bigdata-churn-api.onrender.com — documentación interactiva en [`/docs`](https://proyecto-bigdata-churn-api.onrender.com/docs), estado en [`/salud`](https://proyecto-bigdata-churn-api.onrender.com/salud)
 - **Repositorio:** https://github.com/joscastro-ing/proyecto-bigdata-churn
 
 ## Modelo
@@ -47,7 +47,7 @@ Las versiones de `requirements.txt` son las del entrenamiento del modelo (Python
 ## Usar la API
 
 ```bash
-curl -X POST https://<servicio>.onrender.com/puntuar \
+curl -X POST https://proyecto-bigdata-churn-api.onrender.com/puntuar \
   -H "Content-Type: application/json" \
   -d '[{"customerID":"7590-VHVEG","gender":"Female","SeniorCitizen":0,"Partner":"Yes","Dependents":"No","tenure":1,"PhoneService":"No","MultipleLines":"No phone service","InternetService":"DSL","OnlineSecurity":"No","OnlineBackup":"Yes","DeviceProtection":"No","TechSupport":"No","StreamingTV":"No","StreamingMovies":"No","Contract":"Month-to-month","PaperlessBilling":"Yes","PaymentMethod":"Electronic check","MonthlyCharges":29.85,"TotalCharges":29.85}]'
 ```
@@ -56,8 +56,9 @@ Respuesta: probabilidad de abandono, clasificación según el umbral y prioridad
 
 ## Despliegue
 
-- **Streamlit Community Cloud:** nueva app desde este repositorio, rama `main`, archivo `app/app.py`, Python 3.13.
-- **Render:** *New → Blueprint* con este repositorio (usa `render.yaml`), o *New → Web Service* con build `pip install -r requirements.txt` y start `uvicorn app.api:app --host 0.0.0.0 --port $PORT`.
+- **Streamlit Community Cloud (en uso):** app desde este repositorio, rama `main`, archivo `app/app.py`, Python 3.13 (en *Advanced settings*). Se redespliega sola con cada `git push`.
+- **Render (en uso):** *New → Web Service → Public Git Repository* con este repositorio; Render detecta el `Dockerfile`. Plan Free, health check `/salud`. Al no estar conectado por GitHub App, los cambios se publican con *Manual Deploy → Deploy latest commit*.
+- **Render (alternativa):** *New → Blueprint* (usa `render.yaml`, runtime Python) o *Web Service* con build `pip install -r requirements.txt` y start `uvicorn app.api:app --host 0.0.0.0 --port $PORT`.
 
 En los planes gratuitos la app se suspende tras 12 h sin visitas y la API tras 15 min sin tráfico; la primera solicitud después de una pausa tarda en responder.
 
